@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useProductDemo } from "./product-demo";
 import { ProductPreview } from "./product-preview";
 import { SpatialBlob } from "./spatial-blob";
 import { ImmersiveStage, MoreBento, SceneBuilder, ToolsStory, WriteListenRewrite } from "./feature-showcases";
@@ -63,13 +64,16 @@ export function IllustratedWorkspace({ active: initialActive, toolsOpen, aiOpen 
 }
 
 export function Workspace({ toolsOpen, aiOpen, onInteract }: { active: number; toolsOpen: boolean; aiOpen: boolean; onInteract?: () => void }) {
+  const demo = useProductDemo();
   return <div className="platform-window-mat"><div className="platform-shell platform-live-shell">
     <div className="platform-browser" aria-label="ScriptFX app window"><div className="platform-app-titlebar"><div className="platform-traffic" aria-hidden="true"><i/><i/><i/></div><span>ScriptFX</span></div></div>
-    <div className="platform-live-stage" data-mode={aiOpen ? "ai" : toolsOpen ? "tools" : "classic"}><aside className="platform-preview-orb" aria-hidden={!aiOpen} aria-label="ScriptFX AI writing partner"><WritingPartner /></aside><ProductPreview mode={aiOpen ? "ai" : toolsOpen ? "tools" : "classic"} onInteract={onInteract} /></div>
+    <div className="platform-live-stage" data-mode={aiOpen ? "ai" : toolsOpen ? "tools" : "classic"}><aside className="platform-preview-orb" aria-hidden={!aiOpen} aria-label="ScriptFX AI writing partner"><WritingPartner /></aside><ProductPreview mode={aiOpen ? "ai" : toolsOpen ? "tools" : "classic"} enabled={demo?.active ?? true} onInteract={onInteract} /></div>
   </div></div>;
 }
 
-export function WritingFeatures() {
+export function WritingWorkspacePreview({ className = "" }: { className?: string } = {}) {
+  const demo = useProductDemo();
+  const demoActive = demo?.active ?? true;
   const [mode, setMode] = useState<"classic" | "tools" | "ai">("classic");
   const [cycle, setCycle] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -84,7 +88,7 @@ export function WritingFeatures() {
     const duration = mode === "classic" ? 12000 : 9000;
     let visible = false, frame = 0, elapsed = 0, previous = 0;
     const tick = (now: number) => {
-      if (previous && visible && !document.hidden && !paused && !reduced.matches) elapsed += Math.min(now - previous, 100);
+      if (previous && visible && !document.hidden && !paused && !reduced.matches && demoActive) elapsed += Math.min(now - previous, 100);
       previous = now;
       if (progressRef.current) progressRef.current.style.transform = `scaleX(${elapsed / duration})`;
       if (elapsed >= duration) { setMode(current => current === "classic" ? "tools" : current === "tools" ? "ai" : "classic"); return; }
@@ -94,10 +98,9 @@ export function WritingFeatures() {
     observer.observe(preview);
     frame = requestAnimationFrame(tick);
     return () => { observer.disconnect(); cancelAnimationFrame(frame); };
-  }, [mode, cycle, paused]);
+  }, [mode, cycle, paused, demoActive]);
 
-  return <section className="writing-simple" aria-label="Screenwriting software features">
-    <div className={`writing-mode-layout mode-${mode}`}>
+  return <div className={`writing-mode-layout mode-${mode} ${className}`}>
       <div className="writing-mode-options" role="group" aria-label="Workspace preview">
         {([
           ["classic", "Classic", "Just you and the page."],
@@ -108,7 +111,12 @@ export function WritingFeatures() {
       <div ref={previewRef} className={`writing-simple-demo platform-pinned ${toolsOpen ? "writing-tools-open" : ""} ${mode === "ai" ? "writing-ai-open" : ""}`}><Workspace active={0} toolsOpen={toolsOpen} aiOpen={mode === "ai"} onInteract={() => setPaused(true)}/></div>
         <button className="writing-cycle-control" type="button" onClick={() => setPaused(value => !value)}>{paused ? "Resume preview" : "Pause preview"}</button>
 
-    </div>
+    </div>;
+}
+
+export function WritingFeatures() {
+  return <section className="writing-simple" aria-label="Screenwriting software features">
+    <WritingWorkspacePreview />
 
     <section className="writing-basics"><header><h2>Everything you expect.</h2><p>None of what you hate.</p></header>
       <div className="basics-layout">

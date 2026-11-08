@@ -26,11 +26,14 @@ export function ProductPreview({ mode, onInteract, enabled = true, fit = false, 
     if (!element) return;
     const observer = new IntersectionObserver(([entry]) => {
       active.current = enabled && entry.isIntersecting;
-      if (active.current) setMounted(true);
       frame.current?.contentWindow?.postMessage({ type: "scriptfx-preview-visibility", active: active.current }, location.origin);
     });
     observer.observe(element);
-    return () => observer.disconnect();
+    const prepare = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { setMounted(true); prepare.disconnect(); }
+    }, { rootMargin: "0px 100%" });
+    prepare.observe(element);
+    return () => { observer.disconnect(); prepare.disconnect(); };
   }, [enabled]);
   useEffect(() => {
     frame.current?.contentWindow?.postMessage({ type: "scriptfx-preview-mode", mode }, location.origin);

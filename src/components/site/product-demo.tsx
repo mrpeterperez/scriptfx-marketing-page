@@ -22,7 +22,7 @@ export function ProductDemoFrame({ sound: localSound, children }: { sound: boole
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     let visible = false;
     const update = () => {
-      const shown = visible && !document.hidden && !element.closest("[inert]");
+      const shown = visible && !document.hidden && !element.closest("[inert]") && !element.closest("[data-heading-moving]");
       setOnScreen(shown);
       setActive(shown && !reduced.matches);
     };
@@ -30,6 +30,8 @@ export function ProductDemoFrame({ sound: localSound, children }: { sound: boole
     const card = element.closest(".landing-card")!;
     const mutations = new MutationObserver(update);
     mutations.observe(card, { attributes: true, attributeFilter: ["inert"] });
+    const panel = element.closest(".landing-panel");
+    if (panel) mutations.observe(panel, { attributes: true, attributeFilter: ["data-heading-moving"] });
     observer.observe(element);
     reduced.addEventListener("change", update);
     document.addEventListener("visibilitychange", update);

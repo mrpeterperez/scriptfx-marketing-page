@@ -822,7 +822,7 @@
 .writing-mode-layout > .writing-cycle-control { justify-self: end; font-size: 12px; padding: 12px 0; color: #777; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
 .writing-mode-options button:focus-visible { outline: 2px solid #ba9147; outline-offset: 3px; }
 .writing-mode-layout .writing-simple-demo { width: 100%; margin: 0; transform: none; min-width: 0; }
-.writing-mode-layout .platform-window-mat { height: 660px; padding: 40px; border-radius: 0 0 24px 24px; }
+.writing-mode-layout .platform-window-mat { width: 100%; min-width: 0; height: 660px; padding: 40px; border-radius: 0 0 24px 24px; }
 .mode-tools .platform-window-mat { background: url('/art/materials/theater-velvet-v2.png') center/cover; }
 .mode-ai .platform-window-mat { background: url('/art/materials/film-charcoal.png') center/cover; background-color: #202020; }
 .writing-mode-layout .writing-tools-open .platform-left { width: 170px; }

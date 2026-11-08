@@ -83,12 +83,13 @@ export function ImmersiveStage({ presentation = false }: { presentation?: boolea
   const previewTime = useRef(0);
   previewTime.current = demo?.active ? demo.time : 0;
   const [loading, setLoading] = useState(false);
+  const [worldReady, setWorldReady] = useState(false);
   // Fetch the scene's sounds as the section comes near, so play is instant.
   const section = useRef<HTMLElement>(null);
   useEffect(() => {
     const element = section.current;
     if (!element) return;
-    const watcher = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { prefetchScenes(); watcher.disconnect(); } }, { rootMargin: "800px" });
+    const watcher = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { prefetchScenes(); setWorldReady(true); watcher.disconnect(); } }, { rootMargin: "800px" });
     watcher.observe(element);
     return () => watcher.disconnect();
   }, []);
@@ -343,16 +344,15 @@ export function ImmersiveStage({ presentation = false }: { presentation?: boolea
       </div>
     </div>
     <div className="relative mx-auto mt-6 max-w-[1600px] px-2">
+      <div className="spatial-audio-heading"><span>Spatial Audio</span><p>Powered by <img src="/brand/ScriptFXLogo.svg" alt="ScriptFX" /></p></div>
       <div style={presentation ? { pointerEvents: "none" } : undefined}>
-      {(!demo || demo.visible) && <ImmersiveWorld key={sceneName} showControls={false} orbs={scene.orbs} where={where} level={level} onMove={(id, place) => setPlaces(current => ({ ...current, [id]: place }))}
+      {(!demo || worldReady || demo.visible) && <ImmersiveWorld key={sceneName} showControls={false} orbs={scene.orbs} where={where} level={level} onMove={(id, place) => setPlaces(current => ({ ...current, [id]: place }))}
         onSelect={setSelected}
         walker={{ id: selected, cells: squares, onTap: cell => setSquares(current => tapSquare(current, cell)),
           onStroke: (cells, erase) => setSquares(current => erase ? current.filter(square => !cells.some(cell => cell.x === square.x && cell.z === square.z)) : cells.reduce((path, cell) => path.some(square => square.x === cell.x && square.z === cell.z) ? path : tapSquare(path, cell), current)) }}
         note={JSON.stringify(trails) !== JSON.stringify(defaultTrails(scene)) ? <button type="button" onClick={() => { setTrails(defaultTrails(scene)); setSelected(scene.walker); }} className="cursor-pointer text-white/70 underline underline-offset-2">Reset sound positions</button> : undefined} label={presentation ? `${scene.heading}. Animated spatial audio table read.` : `${scene.heading} on the ScriptFX sound stage. Drag any sound to move it, drag the floor to turn the room, and pinch to zoom.`} />}
       </div>
-      <p className="spatial-audio-credit"><span>Spatial audio</span><span>·</span><span>Powered by</span>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/brand/ScriptFXLogo.svg" alt="ScriptFX" /></p>
+
     </div>
     <div className="relative mx-auto max-w-[1200px] px-6 text-white">
       <div className="mt-5 text-center"><Link href="/products/audio-drama" className="inline-flex rounded-full bg-white px-5 py-2.5 text-sm font-medium text-[#202020] transition-colors hover:bg-white/85">Learn more</Link></div>
@@ -672,7 +672,7 @@ function VoiceCard({ name, hue, sample, line }: { name: string; hue: number; sam
   return <div className={`voice-cast-card min-w-0 rounded-xl p-3 text-left transition-colors ${clip.playing ? "bg-white shadow-sm" : "bg-white/60"}`}>
     <p className="flex items-center gap-2 text-sm font-medium"><i className="size-5 rounded-full" style={{ background: `radial-gradient(circle at 30% 25%, hsl(${hue} 85% 72%), hsl(${hue + 70} 70% 46%))` }} />{name}<span className="ml-auto"><PlayButton playing={clip.playing} onClick={clip.toggle} label={name} dark={false} /></span></p>
     <p className="mt-1.5 truncate text-[12px] text-[#6b6b6b]"><Tagged line={line} words={data.words} time={clip.time} onSeek={clip.seek} /></p>
-    <span className="flex w-full"><Wave peaks={data.peaks} progress={clip.progress} every={2} /></span>
+    <span className="flex w-full"><Wave peaks={data.peaks} progress={clip.progress} /></span>
   </div>;
 }
 

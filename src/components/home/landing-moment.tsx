@@ -5,7 +5,7 @@ import { FilmPlate } from "@/components/effects/film-plate";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import { Check, Film, LayoutGrid } from "lucide-react";
-import { Workspace } from "@/components/site/writing-features";
+import { WritingWorkspacePreview } from "@/components/site/writing-features";
 import { BeatsPreview, TogetherPreview } from "@/components/site/product-previews";
 import { ImmersiveStage, ListenBack, SceneBuilder, VoiceCast, WriteListenRewrite } from "@/components/site/feature-showcases";
 import { useProductDemo } from "@/components/site/product-demo";
@@ -20,14 +20,7 @@ const stills = [
 ];
 
 function WorkspaceMoment() {
-  const demo = useProductDemo();
-  const [selected, setSelected] = useState<number | null>(null);
-  const index = selected ?? (demo?.active ? Math.floor(demo.time / 4) % 3 : 0);
-  const modes = ["classic", "tools", "ai"];
-  return <div className={`landing-workspace writing-mode-layout mode-${modes[index]}`}>
-    <div className="writing-mode-options" role="group" aria-label="Workspace preview">{["Classic", "With tools", "With AI"].map((label, i) => <button key={label} type="button" aria-pressed={index === i} onClick={() => setSelected(i)}><strong>{label}</strong><span>{["Just you and the page.", "Structure and perspective.", "You direct. It helps."][i]}</span><i className="landing-preview-progress" style={{ transform: `scaleX(${index === i ? (demo?.time ?? 0) % 4 / 4 : 0})` }} /></button>)}</div>
-    <div className={`writing-simple-demo platform-pinned ${index > 0 ? "writing-tools-open" : ""} ${index === 2 ? "writing-ai-open" : ""}`}><Workspace active={0} toolsOpen={index > 0} aiOpen={index === 2} /></div>
-  </div>;
+  return <WritingWorkspacePreview className="landing-workspace" />;
 }
 
 function StoryboardMoment() {

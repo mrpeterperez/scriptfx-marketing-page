@@ -201,6 +201,6 @@ export function TogetherPreview() {
     <p className="ml-[22%] mr-[18%]">You always did.</p>
     <span className="absolute left-[46%] top-[52%] flex items-center gap-1 font-sans text-[10px] font-semibold text-white"><MousePointer2 size={16} className="fill-[#5b8def] text-[#5b8def]" /><span className="rounded bg-[#5b8def] px-1.5 py-0.5">Kim</span></span>
     <span className="absolute left-[18%] top-[80%] flex items-center gap-1 font-sans text-[10px] font-semibold text-white"><MousePointer2 size={16} className="fill-[#2f9e5b] text-[#2f9e5b]" /><span className="rounded bg-[#2f9e5b] px-1.5 py-0.5">Alex</span></span>
-    <div className="absolute -right-6 top-[36%] w-44 rounded-xl bg-[#202020] p-3 font-sans text-[12px] leading-snug text-white shadow-xl"><span className="mb-1 block text-[10px] text-white/60">Kim · Producer</span>Can she ask for the keys instead?</div>
+    <div className="absolute -right-6 top-[36%] w-44 rounded-xl border border-black/10 bg-white p-3 font-sans text-[12px] leading-snug text-[#202020] shadow-[0_8px_24px_#00000014]"><span className="mb-2 flex items-center gap-2"><img src={HUMAN_READER} alt="Kim" className="size-8 shrink-0 rounded-full object-cover" /><span className="text-[11px] leading-tight"><strong className="block font-medium text-[#202020]">Kim</strong><span className="text-[#777]">Producer</span></span></span>Can she ask for the keys instead?</div>
   </div>;
 }

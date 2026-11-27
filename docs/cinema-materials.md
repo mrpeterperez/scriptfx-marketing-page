@@ -6,7 +6,6 @@ Feature pages use a centered introduction above a rounded material frame. The ex
 
 - `public/art/materials/theater-velvet.png`: theater upholstery for Cinematic video, Table reads, and Spatial Audio Drama.
 - `public/art/materials/warm-gold.png`: warm metal for Screenplay editor, Character voices, and Storyboards.
-- `public/grain/paper-grain.svg`: subtle static grain behind feature-page content.
 
 `MaterialFrame` is shared by menu artwork, catalog previews, feature showcases, and the Design Kit Materials tab. Glass is restricted to brief caption strips with an opaque fallback. Copy and previews remain on paper. Gold is an aesthetic reference, not an awards claim.
 

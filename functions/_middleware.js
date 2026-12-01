@@ -32,7 +32,7 @@ function gate(error = false, status = 401) {
 
 // The ScriptFX app runs on Railway; scriptfx.com forwards its pages and files there, so the app and this site share one address.
 const APP_ORIGIN = "https://scriptfx-web-production.up.railway.app";
-const APP_PATH = /^\/(?:dashboard|projects|login|signup|forgot-password|reset-password|settings|new-script|help|listen|design-system|assets|fonts|lenses)(?:\/|$)|^\/(?:scriptfx-logo|scriptfx|vite)\.svg$|^\/@/;
+const APP_PATH = /^\/(?:dashboard|projects|login|signup|forgot-password|reset-password|settings|new-script|help|listen|s|design-system|assets|fonts|lenses)(?:\/|$)|^\/(?:scriptfx-logo|scriptfx|vite)\.svg$|^\/@/;
 // Legal pages and the files they load stay public: the app's sign-up page links to them.
 const PUBLIC_PATH = /^\/(?:privacy|terms)(?:\.html|\.txt|\/.*)?$|^\/_next\/static\//;
 

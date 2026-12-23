@@ -36,6 +36,13 @@ const APP_PATH = /^\/(?:dashboard|projects|login|signup|forgot-password|reset-pa
 // Legal pages and the files they load stay public: the app's sign-up page links to them.
 const PUBLIC_PATH = /^\/(?:privacy|terms)(?:\.html|\.txt|\/.*)?$|^\/_next\/static\//;
 
+// Retired pages forward to the product page that replaced them.
+const MOVED = {
+  "/features": "/products", "/writing": "/products", "/production": "/products", "/market": "/products", "/technology": "/products",
+  "/features/screenplay-editor": "/products/screenplay-editor", "/features/revisions": "/products/screenplay-editor",
+  "/features/table-read": "/products/table-reads", "/features/character-voices": "/products/character-voices",
+};
+
 function toApp(request, url) {
   return fetch(new Request(new URL(url.pathname + url.search, APP_ORIGIN), { method: request.method, headers: request.headers, body: request.body, redirect: "manual" }));
 }
@@ -70,6 +77,8 @@ export async function onRequest({ request, env, next }) {
   const now = Math.floor(Date.now() / 1000);
   if (!/^\d+$/.test(expires || "") || Number(expires) <= now || Number(expires) > now + AGE || !/^[a-f0-9]{64}$/.test(signed || "")) return gate();
   if (!(await equal(signed, await signature(env.PREVIEW_SESSION_SECRET, `${url.hostname}:${expires}`)))) return gate();
+  const moved = MOVED[url.pathname.replace(/\/$/, "")];
+  if (moved) return new Response(null, { status: 301, headers: { ...headers, Location: moved + url.search } });
   const upstream = await next();
   const response = new Response(upstream.body, upstream);
   for (const [key, value] of Object.entries(headers)) response.headers.set(key, value);

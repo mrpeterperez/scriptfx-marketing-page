@@ -49,4 +49,4 @@ Generated voices are a listening aid, not a final judgment on the writing. Compa
 
 Choose a single purpose for the rewrite: sharpen the objective, shorten an explanation, or give the scene a clearer turn. Then read the whole scene again. Small changes can affect the balance of an exchange more than you expect.
 
-Explore [scene revisions](/features/revisions) and [character voices](/features/character-voices) in the ScriptFX writing journey.
+Explore [scene revisions](/products/screenplay-editor) and [character voices](/products/character-voices) in the ScriptFX writing journey.

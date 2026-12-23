@@ -36,4 +36,4 @@ Write the scene’s starting condition and ending condition beside each other. I
 
 Write a rough version that makes the objective, resistance, and consequence visible. Then revise the dialogue and action for precision. A beautifully phrased line cannot do the work of a missing dramatic turn.
 
-Use the [screenplay template](/templates) to try a short scene, or explore the [ScriptFX writing workspace](/writing).
+Use the [screenplay template](/templates) to try a short scene, or explore the [ScriptFX writing workspace](/products/screenplay-editor).

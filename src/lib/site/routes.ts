@@ -1,3 +1,2 @@
 import { products, solutions } from "./catalog";
-import { features } from "./features";
-export const publicRoutes = ["/products", "/solutions", "/resources", "/resources/guides", "/enterprise", "/contact-sales", ...products.map(item => `/products/${item.slug}`), ...solutions.map(item => `/solutions/${item.slug}`), "/", "/features", "/writing", "/technology", "/about", "/faq", "/contact", "/blog", "/templates", ...features.map(feature => `/features/${feature.slug}`)];
+export const publicRoutes = ["/", "/products", ...products.map(item => `/products/${item.slug}`), "/solutions", ...solutions.map(item => `/solutions/${item.slug}`), "/pricing", "/enterprise", "/contact-sales", "/resources", "/resources/guides", "/blog", "/templates", "/faq", "/about", "/contact", "/privacy", "/terms"];

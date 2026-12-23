@@ -16,7 +16,7 @@ export type MomentKind = "elements" | "beats" | "revisions" | "together" | "voic
 const stills = [
   { src: "/video/mountain-scene-poster.jpg", label: "01 / Wide", position: "50% 50%" },
   { src: "/video/bakers-dozen-poster.jpg", label: "02 / Two shot", position: "50% 50%" },
-  { src: "/video/bakers-dozen-poster.jpg", label: "03 / Close", position: "80% 50%" },
+  { src: "/video/bakers-dozen-close.jpg", label: "03 / Close", position: "50% 50%" },
 ];
 
 function WorkspaceMoment() {

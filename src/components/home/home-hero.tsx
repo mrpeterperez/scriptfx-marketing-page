@@ -11,11 +11,13 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLandingSound } from "./landing-sound";
 import { HeroScreenplay } from "./hero-screenplay";
+import { HeroFilm } from "./hero-film";
 
 export function HomeHero({ videoSrc: initialVideoSrc = "/video/mountain-scene.mp4" }: { videoSrc?: string } = {}) {
   const containerRef = React.useRef<HTMLDivElement | null>(null);
   const videoRef = React.useRef<HTMLVideoElement>(null);
   const skipRequestedRef = React.useRef(false);
+  const resumeAfterFilmRef = React.useRef(false);
   const [clip, setClip] = React.useState(0);
   const videoSrc = clip === 0 ? initialVideoSrc : "/video/bakers-dozen.mp4";
   const [time, setTime] = React.useState(0);
@@ -92,6 +94,10 @@ export function HomeHero({ videoSrc: initialVideoSrc = "/video/mountain-scene.mp
         <div 
           className="hero-headline absolute z-50 text-center text-white"
         >
+          <HeroFilm
+            onOpen={() => { const video = videoRef.current; resumeAfterFilmRef.current = Boolean(video && !video.paused); video?.pause(); }}
+            onClose={() => { if (resumeAfterFilmRef.current) void videoRef.current?.play().catch(() => {}); }}
+          />
           <h1 className="font-display font-medium" aria-label="Write your screenplay. Watch it come alive.">
             <span className="hero-line-1 block" aria-hidden="true">{Array.from("Write your screenplay.").map((letter, index) => <span key={index} className="hero-type-letter">{letter}</span>)}</span>
             <span className="hero-line-2 block" aria-hidden="true">{Array.from("Watch it come ").map((letter, index) => <span key={index} className="hero-type-letter">{letter}</span>)}<em className="hero-alive">{Array.from("alive").map((letter, index) => <span key={index} className="hero-type-letter">{letter}</span>)}</em><span className="hero-type-letter">.</span></span>
@@ -104,7 +110,7 @@ export function HomeHero({ videoSrc: initialVideoSrc = "/video/mountain-scene.mp
             <Button asChild size="lg" className="hero-cta" style={{ background: "#fff", color: "#111" }}><Link href="/get-access">Get access</Link></Button>
         <div className="hero-playback">
           <button className="hero-play-button" type="button" onClick={() => { const video = videoRef.current; if (video) { if (video.paused) void video.play().catch(() => {}); else video.pause(); } }} aria-label={playing ? "Pause film" : "Play film"}>{playing ? <Pause size={18} aria-hidden="true" /> : <Play size={18} aria-hidden="true" />}</button>
-          <button type="button" data-hero-sound onClick={landingSound?.toggleSound} aria-label={muted ? "Unmute film" : "Mute film"} aria-pressed={!muted}>{muted ? <VolumeX size={18} aria-hidden="true" /> : <Volume2 size={18} aria-hidden="true" />}</button>
+          <button type="button" data-hero-sound data-sound-glow={muted ? "off" : "on"} onClick={landingSound?.toggleSound} aria-label={muted ? "Unmute film" : "Mute film"} aria-pressed={!muted}>{muted ? <VolumeX size={18} aria-hidden="true" /> : <Volume2 size={18} aria-hidden="true" />}</button>
           <button type="button" onClick={nextFilm} aria-label="Next film" title="Next film"><ChevronRight size={18} aria-hidden="true" /></button>
         </div>
           </div>

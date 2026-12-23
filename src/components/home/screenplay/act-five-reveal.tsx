@@ -311,14 +311,14 @@ export function ActFiveReveal({ timeline, startLabel = "curtainsClosed" }: ActFi
         <div className="relative h-full w-full overflow-hidden">
           <video
             ref={videoRef}
-            src="/brand/scriptfxtest.mp4"
+            src="/video/mountain-scene.mp4"
             className={`h-full w-full object-cover transition-opacity duration-700 ${videoReady ? "opacity-100" : "opacity-0"}`}
             muted
             autoPlay
             loop
             playsInline
             preload="auto"
-            poster="/placeholder/video-poster.png"
+            poster="/video/mountain-scene-poster.jpg"
           />
           <FilmPlate />
           <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-black/30" />

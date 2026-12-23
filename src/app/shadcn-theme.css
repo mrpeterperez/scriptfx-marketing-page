@@ -31,7 +31,7 @@
 [data-slot="slider"] { min-height: 28px; }
 [data-slot="slider-thumb"] { width: 20px; height: 20px; }
 [data-slot="accordion-trigger"] { font-size: 16px; cursor: pointer; }
-[data-slot="accordion-content"] { font-size: 16px; line-height: 1.7; color: var(--muted-foreground); }
+[data-slot="accordion-content"] { font-size: 16px; line-height: 1.55; color: var(--muted-foreground); }
 [data-slot="badge"] { font-size: 12px; }
 [data-slot="sheet-overlay"] { z-index: 300; }
 [data-slot="sheet-content"] { z-index: 301; }

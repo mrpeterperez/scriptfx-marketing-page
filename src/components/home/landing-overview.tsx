@@ -147,6 +147,9 @@ export function LandingOverview({ startAt = 0 }: { startAt?: number }) {
           gsap.set(letters, { opacity: 0 });
           if (details.length) gsap.set(details, { y: 14, opacity: 0 });
           if (waves.length) gsap.set(waves, { scaleY: .12, transformOrigin: "50% 50%" });
+          // The word stays put while the track slides, so the rest of the outgoing line clears first instead of running under it.
+          const leaving = cards[cardIndex].querySelectorAll(".moment-letter, .landing-heading-rest");
+          if (leaving.length) sequence.to(leaving, { opacity: 0, duration: .12, ease: "none" }, at);
           if (title) sequence.fromTo(title,
             { x: () => titleAt(cardIndex).x, y: () => titleAt(cardIndex).y, scale: () => titleAt(cardIndex).scale },
             { x: () => titleAt(cardIndex + 1).x, y: () => titleAt(cardIndex + 1).y, scale: () => titleAt(cardIndex + 1).scale, duration: .9, ease: "power3.inOut", immediateRender: false }, at);
@@ -164,6 +167,8 @@ export function LandingOverview({ startAt = 0 }: { startAt?: number }) {
         if (panel.getAttribute("aria-labelledby") === "chapter-video") {
           returnAt = sequence.duration();
           sequence.addLabel("carriageReturn", returnAt);
+          sequence.to(cards[cards.length - 1].querySelectorAll(".moment-letter"), { opacity: 0, duration: .12, ease: "none" }, returnAt);
+          sequence.to(cards[0].querySelectorAll(".landing-heading-rest"), { opacity: 1, duration: .2, ease: "none" }, returnAt + .9);
           sequence.to(track, { xPercent: 0, duration: 1.1, ease: "power4.inOut" }, returnAt);
           if (title) sequence.fromTo(title,
             { x: () => titleAt(cards.length - 1).x, y: () => titleAt(cards.length - 1).y, scale: () => titleAt(cards.length - 1).scale },
@@ -192,10 +197,10 @@ export function LandingOverview({ startAt = 0 }: { startAt?: number }) {
     <div className="landing-chapters">{chapters.slice(startAt).map(chapter => {
       const art = productArtSubjects.find(item => item.slug === chapter.slug)!;
       const stem = chapter.title.split(" ")[0];
-      return <Fragment key={chapter.slug}><section className="landing-chapter landing-panel" aria-labelledby={`chapter-${chapter.slug}`} style={{ "--chapter-scroll": `${chapter.moments.length * 120 + (chapter.slug === "video" ? 320 : 240)}svh` } as CSSProperties}>
+      return <Fragment key={chapter.slug}><section className="landing-chapter landing-panel" aria-labelledby={`chapter-${chapter.slug}`} style={{ "--chapter-scroll": `${chapter.moments.length * 70 + (chapter.slug === "video" ? 190 : 140)}svh` } as CSSProperties}>
         <div className="landing-panel-marker" aria-hidden="true" />
         <div className="landing-chapter-stage landing-panel-surface"><span className="landing-floating-heading" aria-hidden="true">{stem}</span><div className="landing-track">
-          <div className="landing-chapter-surface landing-card"><div className="landing-chapter-copy"><h2 id={`chapter-${chapter.slug}`} aria-label={chapter.title}><span><span className="landing-heading-anchor">{stem}</span> it.</span></h2><p>{chapter.copy}</p><Link href={`/products/${chapter.slug}`} className="landing-editorial-link">{chapter.link}<ArrowUpRight size={17} aria-hidden="true" /></Link></div><div className="landing-chapter-art"><Image src={art.src} alt={art.subject} width={800} height={800} sizes="(min-width: 1024px) 540px, (min-width: 768px) 45vw, 100vw" /></div></div>
+          <div className="landing-chapter-surface landing-card"><div className="landing-chapter-copy"><h2 id={`chapter-${chapter.slug}`} aria-label={chapter.title}><span><span className="landing-heading-anchor">{stem}</span><span className="landing-heading-rest"> it.</span></span></h2><p>{chapter.copy}</p><Link href={`/products/${chapter.slug}`} className="landing-editorial-link">{chapter.link}<ArrowUpRight size={17} aria-hidden="true" /></Link></div><div className="landing-chapter-art"><Image src={art.src} alt={art.subject} width={800} height={800} sizes="(min-width: 1024px) 540px, (min-width: 768px) 45vw, 100vw" /></div></div>
           {chapter.moments.map(moment => <div key={moment.kind} className="landing-moment-card landing-card" data-moment={moment.kind}>
             <div className="landing-moment-media" data-frame={moment.frame}><ProductDemoFrame sound={false}><LandingMoment kind={moment.kind} /></ProductDemoFrame></div>
             <div className="landing-moment-caption"><h3 className="moment-typewriter" aria-label={moment.line}><span aria-hidden="true"><span className="landing-heading-anchor">{stem}</span>{Array.from(moment.line.slice(stem.length)).map((letter, letterIndex) => <span key={letterIndex} className="moment-letter">{letter}</span>)}<span className="moment-type-caret" /></span></h3>{"copy" in moment && <p>{moment.copy}</p>}{chapter.slug === "audio-drama" && <div className="landing-audio-credit"><PoweredBy /></div>}</div>
@@ -203,7 +208,7 @@ export function LandingOverview({ startAt = 0 }: { startAt?: number }) {
         </div><span className="landing-collision-shade" aria-hidden="true" /></div>
       </section>{chapter.slug === "screenplay-editor" && <section className="landing-experience landing-panel" aria-labelledby="landing-experience-title"><div className="landing-panel-marker" aria-hidden="true" /><div className="landing-experience-surface landing-panel-surface"><ExperienceScene /><div className="landing-experience-title"><h2 id="landing-experience-title">Experience it.</h2><ul className="landing-experience-features" aria-label="Ways to experience your screenplay"><li><ProductIcon product="drama" />Audio drama</li><li><ProductIcon product="immersive" />Spatial audio</li><li><ProductIcon product="video" />Video</li></ul></div></div></section>}</Fragment>;
     })}
-      <section className="landing-invitation landing-panel" aria-labelledby="landing-invitation-title" data-scriptfx-show-dont-tell="true"><div className="landing-panel-marker" aria-hidden="true" /><div className="landing-invitation-surface landing-panel-surface"><h2 id="landing-invitation-title">Make something<br />worth telling.</h2><p>Start with the scene you can’t stop thinking about.</p><div><Button asChild><Link href="/get-access">Get access<ArrowUpRight size={17} aria-hidden="true" /></Link></Button><Link href="/pricing" className="landing-editorial-link">Explore plans<ArrowUpRight size={17} aria-hidden="true" /></Link></div><small>Join the waitlist. No payment required.</small></div></section>
+      <section className="landing-invitation landing-panel" aria-labelledby="landing-invitation-title" data-scriptfx-show-dont-tell="true"><div className="landing-panel-marker" aria-hidden="true" /><div className="landing-invitation-surface landing-panel-surface"><h2 id="landing-invitation-title">Made for the stories<br />only you can tell.</h2><p>Start with the scene you can’t stop thinking about.</p><div><Button asChild><Link href="/get-access">Get access<ArrowUpRight size={17} aria-hidden="true" /></Link></Button><Link href="/pricing" className="landing-editorial-link">Explore plans<ArrowUpRight size={17} aria-hidden="true" /></Link></div><small>Join the waitlist. No payment required.</small></div></section>
     </div>
   </div>;
 }

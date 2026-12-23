@@ -30,12 +30,32 @@ export function PricingPlans() {
         <div role="radiogroup" aria-label="Choose a plan" className="space-y-2">{plans.map(plan => <PlanRow key={plan.name} plan={plan} billing={billing} currency={currency} selected={plan.name === picked[group]} onSelect={() => setPicked(current => ({ ...current, [group]: plan.name }))} />)}</div>
         <p className="mb-2 mt-6 text-xs font-medium uppercase tracking-wide text-muted-foreground">{picked[group]} includes</p>
         <PricingPlanCard plan={plans.find(plan => plan.name === picked[group])!} billing={billing} currency={currency} details />
-      </div><div className={`grid gap-4 max-sm:hidden ${group === "individuals" ? "sm:grid-cols-2 lg:grid-cols-4" : group === "teams" ? "mx-auto max-w-2xl sm:grid-cols-2" : "lg:grid-cols-3"}`}>{plans.map(plan => <PricingPlanCard key={plan.name} plan={plan} billing={billing} currency={currency} />)}</div>{group === "individuals" ? <p className="mt-5 text-center text-sm leading-6 text-muted-foreground">🎓 Student or educator? <button type="button" onClick={() => { setAudience("students"); scrollTo({ top: 0, behavior: "smooth" }); }} className="cursor-pointer font-medium text-foreground underline underline-offset-4">See student prices</button></p> : null}</TabsContent>)}
+      </div><div className={`pricing-band grid max-sm:hidden ${group === "individuals" ? "sm:grid-cols-2 lg:grid-cols-4" : group === "teams" ? "mx-auto max-w-2xl sm:grid-cols-2" : "lg:grid-cols-3"}`}>
+        {plans.map((plan, index) => <div key={plan.name} className="pricing-band-col" data-featured={!!plan.featured}>
+          <PlanClimb plan={plan} from={index === 0 ? climbLevel(plan, plans) * .6 : climbLevel(plans[index - 1], plans)} to={climbLevel(plan, plans)} number={index + 1} />
+          <PricingPlanCard plan={plan} billing={billing} currency={currency} />
+        </div>)}
+        <p className="pricing-band-foot"><span>Every plan · Unlimited screenplays* · Table reads · Audio dramas · Sound effects & music</span>{plans.every(plan => plan.extraCreditsPrice) ? <span>Bought credits never expire</span> : null}</p>
+      </div>{group === "individuals" ? <p className="mt-5 text-center text-sm leading-6 text-muted-foreground">Student or educator? <button type="button" onClick={() => { setAudience("students"); scrollTo({ top: 0, behavior: "smooth" }); }} className="cursor-pointer font-medium text-foreground underline underline-offset-4">See student prices</button></p> : null}</TabsContent>)}
     <p className="mt-5 text-center text-sm leading-6 text-muted-foreground">Credits cover everything you generate: directed scenes, audience reactions, table reads, voices, sound design, audio dramas, and video. You see the cost on every button before you generate. Live Directing is billed in minutes. Top up either anytime: bigger plans pay less for extras, and bought credits and minutes never expire.</p>
     <p className="mt-2 text-center text-xs leading-5 text-muted-foreground">*Fair use: screenplays are unlimited for everyday writing. We may limit automated or bulk uploads.</p>
     <MobilePlanBar plan={chosen} billing={billing} currency={currency} />
     {currency !== "USD" ? <p className="text-center text-xs leading-5 text-muted-foreground">Estimated local prices · Billed in USD · <a href="https://frankfurter.dev/" target="_blank" rel="noreferrer" className="underline underline-offset-4">Exchange rates: {pricingRateDate}</a></p> : null}
   </Tabs>;
+}
+
+/** How high a plan's strip rises beside the other plans in its group, from 0 to 1. A picture, not a chart: square-root scale so the free plan still shows, and custom credits sit at the top. */
+function climbLevel(plan: PricingPlan, plans: PricingPlan[]) {
+  const most = Math.max(...plans.map(other => other.credits ?? 0));
+  if (plan.credits === null) return 1;
+  return Math.max(.14, Math.sqrt(plan.credits / most) * (plans.some(other => other.credits === null) ? .7 : 1));
+}
+
+/** The strip above a plan: a field of dots that rises from the plan before it to this plan's monthly credits, so the row reads as one climb. */
+function PlanClimb({ plan, from, to, number }: { plan: PricingPlan; from: number; to: number; number: number }) {
+  return <div aria-hidden="true" className={`pricing-climb ${plan.featured ? "bg-primary text-primary-foreground" : "bg-container"}`} style={{ "--climb-from": from, "--climb-to": to, "--climb-flat": to } as React.CSSProperties}>
+    <span>{String(number).padStart(2, "0")}</span><span>{plan.credits === null ? "Custom credits" : `${plan.credits.toLocaleString("en-US")} credits`}</span>
+  </div>;
 }
 
 /** A plan's headline price for the chosen billing: "Free", "$40/mo", or a studio's yearly "From" price. */
@@ -51,8 +71,8 @@ function PlanRow({ plan, billing, currency, selected, onSelect }: { plan: Pricin
   const makes = plan.credits === null ? "Custom credits and minutes" : `${plan.credits.toLocaleString("en-US")} credits · ≈ ${plan.video ? `${seedanceShots(plan.credits)}` : `${approxCredits(plan.credits, CREDITS_PER.tableReadPage)} table-read pages`}`;
   return <button type="button" role="radio" aria-checked={selected} onClick={onSelect} className={`flex w-full items-center gap-3 rounded-2xl p-4 text-left transition-colors ${selected ? "bg-primary text-primary-foreground" : "bg-container text-on-surface"}`}>
     <span aria-hidden="true" className={`grid size-5 shrink-0 place-items-center rounded-full border-2 ${selected ? "border-primary-foreground" : "border-muted-foreground/40"}`}>{selected ? <span className="size-2.5 rounded-full bg-primary-foreground" /> : null}</span>
-    <span className="min-w-0 flex-1"><span className="flex flex-wrap items-center gap-2 font-semibold">{plan.name}{plan.featured ? <Badge variant={selected ? "secondary" : "default"}>Recommended</Badge> : null}</span><span className={`block text-xs leading-5 ${selected ? "text-primary-foreground/70" : "text-muted-foreground"}`}>{makes}</span></span>
-    <span className="shrink-0 text-right font-semibold">{planPrice(plan, billing, currency)}</span>
+    <span className="min-w-0 flex-1"><span className="flex flex-wrap items-center gap-2 font-medium">{plan.name}{plan.featured ? <Badge variant={selected ? "secondary" : "default"}>Recommended</Badge> : null}</span><span className={`block text-xs leading-5 ${selected ? "text-primary-foreground/70" : "text-muted-foreground"}`}>{makes}</span></span>
+    <span className="shrink-0 text-right font-medium">{planPrice(plan, billing, currency)}</span>
   </button>;
 }
 

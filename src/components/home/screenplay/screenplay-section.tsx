@@ -61,7 +61,7 @@ export function ScreenplaySection({ children }: { children?: React.ReactNode }) 
         ref={containerRef}
         className="cinematic-screenplay relative z-10 bg-transparent opacity-100"
         style={{ 
-          height: "580svh",
+          height: "380svh",
           width: "100vw", 
           marginLeft: "calc(50% - 50vw)" 
         }}

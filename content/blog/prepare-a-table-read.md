@@ -36,4 +36,4 @@ Let the scene finish before discussing it. Notice where listeners become curious
 
 Choose one or two changes with the largest effect on the scene. Revise, then hear the changed section in context. Keep a line because it serves the scene, not because it sounded good in isolation.
 
-ScriptFX is developing [table reads](/features/table-read) alongside the writing workspace. You can [join the waitlist](/get-access) for access updates.
+ScriptFX is developing [table reads](/products/table-reads) alongside the writing workspace. You can [join the waitlist](/get-access) for access updates.

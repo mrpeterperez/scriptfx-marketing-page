@@ -174,6 +174,6 @@ export function LandingStacks() {
         <FeatureStack chapter={chapter} />
       </div>
     </section>)}
-    <section className={styles.invitation} data-scriptfx-show-dont-tell="true"><h2>Make something<br />worth telling.</h2><p>Start with the scene you can’t stop thinking about.</p><Link href="/get-access">Get access <ArrowUpRight size={18} /></Link></section>
+    <section className={styles.invitation} data-scriptfx-show-dont-tell="true"><h2>Made for the stories<br />only you can tell.</h2><p>Start with the scene you can’t stop thinking about.</p><Link href="/get-access">Get access <ArrowUpRight size={18} /></Link></section>
   </div>;
 }

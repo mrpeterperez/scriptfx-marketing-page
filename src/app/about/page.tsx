@@ -53,4 +53,4 @@ const sections = [
     ],
   },
 ];
-export default function Page() { return <PageShell eyebrow="About ScriptFX" title="A Story About Story" description="By Peter Perez, product designer and storyteller."><div className="site-copy">{sections.map(({ heading, paragraphs }) => <section key={heading}><h2>{heading}</h2>{paragraphs.map(text => <p key={text}>{text}</p>)}</section>)}<Link href="/contact">Talk to us</Link></div></PageShell>; }
+export default function Page() { return <PageShell eyebrow="About ScriptFX" title="A Story About Story" description="By Peter Perez, product designer and storyteller." art={{ src: "/art/products/renaissance/modern-set-people.jpg", alt: "Oil painting of a film crew at work on a set, seen from a writer’s desk with an open laptop.", width: 1536, height: 1024 }}><div className="site-copy">{sections.map(({ heading, paragraphs }) => <section key={heading}><h2>{heading}</h2>{paragraphs.map(text => <p key={text}>{text}</p>)}</section>)}<Link href="/contact">Talk to us</Link></div></PageShell>; }

@@ -17,7 +17,7 @@ export function PricingModelTable() {
   const [shown, setShown] = useState((plans.find(plan => plan.featured) ?? plans[0]).name);
   const hide = (name: string) => (name === shown ? "" : "max-sm:hidden");
   return <section className="mt-16" aria-labelledby="models-heading">
-    <h2 id="models-heading" className="text-center text-2xl font-semibold tracking-tight">Compare models across plans</h2>
+    <h2 id="models-heading" className="text-center text-[clamp(28px,2.8vw,40px)] leading-[1.1] tracking-tight">Compare models across plans</h2>
     <p className="mt-2 text-center text-sm text-muted-foreground">Credits cover everything you generate. Here is what each plan’s monthly credits make if you spend them all on one thing; mix and match as you like.</p>
     <Tabs value={shown} onValueChange={setShown} className="mt-6 sm:hidden"><TabsList aria-label="Show plan" className="h-auto w-full p-1">{plans.map(plan => <TabsTrigger key={plan.name} value={plan.name} className="min-h-10 flex-1 px-1">{plan.name}</TabsTrigger>)}</TabsList></Tabs>
     <div className="mt-3 overflow-x-auto rounded-2xl bg-container sm:mt-8">

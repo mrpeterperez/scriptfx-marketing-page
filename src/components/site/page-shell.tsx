@@ -1,12 +1,17 @@
 import { Button } from "@/components/ui/button";
+import Image from "next/image";
 import Link from "next/link";
-import { MediaPlaceholder } from "./media-placeholder";
 
-export function PageShell({ eyebrow, title, description, children, mediaLabel, mediaVariant = "frames" }: {
-  eyebrow: string; title: string; description: string; children?: React.ReactNode;
-  mediaLabel?: string; mediaVariant?: "page" | "frames" | "sound";
+export type PageArt = { src: string; alt: string; width: number; height: number };
+
+export function PageArtFigure({ art, variant }: { art: PageArt; variant?: "post" }) {
+  return <figure className={`page-art${variant ? ` page-art--${variant}` : ""}`} data-visual-reveal><Image src={art.src} alt={art.alt} width={art.width} height={art.height} sizes="(min-width: 1240px) 1176px, 100vw" priority /></figure>;
+}
+
+export function PageShell({ eyebrow, title, description, children, art }: {
+  eyebrow: string; title: string; description: string; children?: React.ReactNode; art?: PageArt;
 }) {
-  return <div className="site-page"><div className="site-page-hero"><header className="site-page-header"><p className="site-eyebrow">{eyebrow}</p><h1>{title}</h1><p className="site-description">{description}</p></header><MediaPlaceholder label={mediaLabel || title} variant={mediaVariant} wide /></div><div className="site-page-content">{children}</div></div>;
+  return <div className="site-page"><div className="site-page-hero"><header className="site-page-header"><p className="site-eyebrow">{eyebrow}</p><h1>{title}</h1><p className="site-description">{description}</p></header>{art ? <PageArtFigure art={art} /> : null}</div><div className="site-page-content">{children}</div></div>;
 }
 
 export function SiteCTA() {

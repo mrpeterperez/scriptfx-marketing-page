@@ -372,8 +372,7 @@ body .landing-moment-caption .moment-typewriter { max-width: none; min-height: 0
 .hero-wrapper .hero-headline h1 { position: relative; }
 .hero-type-letter { display: inline-block; white-space: pre; }
 .hero-intro-caret { position: absolute; display: block; width: 1.5px; height: .85em; margin-left: 2px; background: currentColor; opacity: 0; pointer-events: none; animation: hero-caret-blink .7s steps(1) infinite; }
-.hero-film-plate.art-plate { z-index: 1; opacity: .8; mix-blend-mode: overlay; }
-[data-film-reveal] .hero-film-plate.art-plate { opacity: .8; }
+.hero-film-plate.art-plate { z-index: 1; }
 .landing-film-screen .hero-screenplay { z-index: 2; }
 @keyframes hero-caret-blink { 50% { visibility: hidden; } }
 @media (prefers-reduced-motion:reduce) { .hero-intro-caret { animation: none; display: none; } }

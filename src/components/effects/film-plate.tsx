@@ -1,11 +1,33 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+
+type GrainRecipe = {
+  filmPlateIntensity: number;
+  filmPlate: { stock: string; blend: "soft-light" | "overlay" | "multiply"; contrast: number; size?: number };
+};
+
+let request: Promise<GrainRecipe | undefined> | undefined;
 
 export function FilmPlate() {
+  const [recipe, setRecipe] = useState<GrainRecipe>();
   const plate = useRef<HTMLVideoElement>(null);
   useEffect(() => {
-    const video = plate.current!;
+    let mounted = true;
+    request ??= fetch("/api/film-grain")
+      .then(async response => {
+        if (!response.ok) throw new Error("Film grain is unavailable");
+        const templates = await response.json() as Record<string, GrainRecipe>;
+        return templates["scriptfx-16mm"];
+      })
+      .catch(() => { request = undefined; return undefined; });
+    void request.then(template => { if (mounted) setRecipe(template); });
+    return () => { mounted = false; };
+  }, []);
+
+  useEffect(() => {
+    const video = plate.current;
+    if (!video) return;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const surface = video.closest(".intro-reveal, [data-film-reveal]");
     let visible = false;
@@ -21,6 +43,14 @@ export function FilmPlate() {
     document.addEventListener("visibilitychange", update);
     reduced.addEventListener("change", update);
     return () => { observer.disconnect(); mutations.disconnect(); video.pause(); document.removeEventListener("visibilitychange", update); reduced.removeEventListener("change", update); };
-  }, []);
-  return <video ref={plate} className="art-plate hero-film-plate" muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1}><source src="/grain/holygrain-35mm-dirty.mp4" type="video/mp4" /></video>;
+  }, [recipe]);
+
+  if (!recipe || recipe.filmPlateIntensity <= 0) return null;
+  const { stock, blend, contrast, size = 1 } = recipe.filmPlate;
+  return <div className="art-plate hero-film-plate" aria-hidden="true"
+    style={{ opacity: recipe.filmPlateIntensity, mixBlendMode: blend, overflow: "hidden" }}>
+    <video ref={plate} className="size-full object-cover" muted loop playsInline preload="none" tabIndex={-1}
+      src={`/api/film-grain/plates/${stock}.mp4`}
+      style={{ transform: size === 1 ? undefined : `scale(${size})`, filter: `contrast(${contrast})` }} />
+  </div>;
 }

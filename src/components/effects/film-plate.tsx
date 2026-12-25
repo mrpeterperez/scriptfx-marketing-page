@@ -30,9 +30,12 @@ export function FilmPlate() {
     if (!video) return;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const surface = video.closest(".intro-reveal, [data-film-reveal]");
+    const container = video.parentElement?.parentElement;
     let visible = false;
     const update = () => {
-      if (visible && !reduced.matches && !document.hidden && (!surface || getComputedStyle(surface).visibility !== "hidden")) {
+      const footage = container?.querySelector<HTMLVideoElement>(":scope > video");
+      const playing = !!footage && !footage.paused && !footage.ended && footage.readyState >= 3;
+      if (playing && visible && !reduced.matches && !document.hidden && (!surface || getComputedStyle(surface).visibility !== "hidden")) {
         if (video.paused) void video.play().catch(() => {});
       } else if (!video.paused) video.pause();
     };
@@ -40,16 +43,19 @@ export function FilmPlate() {
     observer.observe(video);
     const mutations = new MutationObserver(update);
     if (surface) mutations.observe(surface, { attributes: true, attributeFilter: ["style"] });
+    const events = ["playing", "pause", "waiting", "ended", "emptied"];
+    const onFootage = (event: Event) => { if (event.target !== video) update(); };
+    for (const event of events) container?.addEventListener(event, onFootage, true);
     document.addEventListener("visibilitychange", update);
     reduced.addEventListener("change", update);
-    return () => { observer.disconnect(); mutations.disconnect(); video.pause(); document.removeEventListener("visibilitychange", update); reduced.removeEventListener("change", update); };
+    return () => { for (const event of events) container?.removeEventListener(event, onFootage, true); observer.disconnect(); mutations.disconnect(); video.pause(); document.removeEventListener("visibilitychange", update); reduced.removeEventListener("change", update); };
   }, [recipe]);
 
   if (!recipe || recipe.filmPlateIntensity <= 0) return null;
   const { stock, blend, contrast, size = 1 } = recipe.filmPlate;
   return <div className="art-plate hero-film-plate" aria-hidden="true"
     style={{ opacity: recipe.filmPlateIntensity, mixBlendMode: blend, overflow: "hidden" }}>
-    <video ref={plate} className="size-full object-cover" muted loop playsInline preload="none" tabIndex={-1}
+    <video ref={plate} className="size-full object-cover" muted loop playsInline preload="auto" tabIndex={-1}
       src={`/api/film-grain/plates/${stock}.mp4`}
       style={{ transform: size === 1 ? undefined : `scale(${size})`, filter: `contrast(${contrast})` }} />
   </div>;
